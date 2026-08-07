@@ -22,8 +22,8 @@ contextBridge.exposeInMainWorld(
       ipcRenderer.invoke('game:custom-save', game),
     removeCustomGame: (gameId) =>
       ipcRenderer.invoke('game:custom-remove', gameId),
-    setPerformanceMode: (gameId, mode, targetFps) =>
-      ipcRenderer.invoke('game:set-performance-mode', gameId, mode, targetFps),
+    setPerformanceMode: (gameId, mode) =>
+      ipcRenderer.invoke('game:set-performance-mode', gameId, mode),
     setCpuTarget: (enabled, target) =>
       ipcRenderer.invoke('cpu-target:set', enabled, target),
     runPerformanceDiagnostic: () =>

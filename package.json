@@ -1,7 +1,7 @@
 {
   "name": "fzn-idle-client",
   "productName": "fzN Idle Hub",
-  "version": "6.11.8",
+  "version": "6.11.9",
   "description": "fzN Idle Hub protegido com licenças e atualizações Ed25519 assinadas.",
   "main": "src/main/main.js",
   "private": true,

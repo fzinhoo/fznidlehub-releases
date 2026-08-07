@@ -1102,6 +1102,12 @@ function renderCredentials() {
         try {
           await window.fzn.removeAccount(state.activeGameId, index);
           showToast('Conta removida.');
+          // Re-render to reflect removed account
+          state.credentials = await window.fzn.loadCredentials(state.activeGameId);
+          renderCredentials();
+          renderTabs();
+          renderClearButtons();
+          updateFooter();
         } catch (error) {
           showToast(error.message);
         }
@@ -1338,6 +1344,12 @@ document.addEventListener('keydown', (event) => {
     try {
       const result = await window.fzn.addAccount(state.activeGameId);
       showToast(`Conta ${result.accountIndex + 1} adicionada.`);
+      // Re-render to reflect new account
+      state.credentials = await window.fzn.loadCredentials(state.activeGameId);
+      renderCredentials();
+      renderTabs();
+      renderClearButtons();
+      updateFooter();
     } catch (error) {
       showToast(error.message);
     }
