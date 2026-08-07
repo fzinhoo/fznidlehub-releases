@@ -1,5 +1,5 @@
-338b3908d146ff840d7e02e8c3aa354077ab820106c57ec8efc34d72f1043023  fzN-Idle-Hub-v6.12.0-Portable-Windows-x64.zip
-05c80f8e3b716b6f9622d9d80d9765103fc24c7aea2fa734abe50c6264ccbaec  fzN-Idle-Hub-v6.12.0-app.asar.zip
-d5f9ba14a2acbfcda50d2f9742bfe870858e4f7827b52cba8e98c3025e03a0ce  update-manifest.json
-157f901b0b62d49c97985d7cbbfc729c77a3ad0a1ab7fe2847600308094ccf9f  update-manifest.json.sig
-c7dc9b0e857f62e143ebea8fd55205c1eef26aa74faa8f944771220d65770fad  RELEASE_NOTES.md
+3c6f797274903d31f7e17ab7565c7b5909863cb2353a65b132f1541495674492  fzN-Idle-Hub-v6.12.1-Portable-Windows-x64.zip
+ef3eb1b90cac0865467e8bf5591212c1b18d24046c9f2210247d1c37dc5c01ac  fzN-Idle-Hub-v6.12.1-app.asar.zip
+3056344bcd571e455a793de079ecc77ae7881305ead75dc1abf1746b355c215f  update-manifest.json
+4ae0cb15c86f582d185e3493912fbdd847d1b6305192558386b982993e5eda4b  update-manifest.json.sig
+5cbf14843f4d16af2490bbbe6899d79dfa1b4010253043971eb426d76bb592de  RELEASE_NOTES.md

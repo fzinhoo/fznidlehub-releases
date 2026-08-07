@@ -3013,9 +3013,15 @@ function registerIpc() {
     return zoom;
   });
 
-  ipcMain.handle('account:reload', (_event, gameId, rawIndex) => {
-    const slot = getSlot(gameId, Number(rawIndex));
+  ipcMain.handle('account:reload', async (_event, gameId, rawIndex) => {
+    const index = Number(rawIndex);
+    const slot = getSlot(gameId, index);
     if (!slot?.view) throw new Error('Conta não aberta.');
+
+    const ses = session.fromPartition(partitionName(gameId, index));
+    await ses.clearStorageData();
+    await ses.clearCache();
+
     slot.view.webContents.reload();
     return true;
   });
