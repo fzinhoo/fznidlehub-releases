@@ -864,9 +864,6 @@ function renderPerformanceSettings() {
     experimental: '30 FPS'
   };
 
-  $('#targetFps').value = modeFps[mode] || '45 FPS';
-  $('#targetFps').disabled = true; // Fixo por modo, não editável
-
   // Atualiza labels dos radio buttons
   const normalRadio = $('input[name="performanceMode"][value="normal"]');
   const safeRadio = $('input[name="performanceMode"][value="safe"]');
