@@ -1,11 +1,11 @@
-# fzN Idle Hub 6.11.7
+# fzN Idle Hub 6.11.8
 
-- **Performance**: Modos de desempenho com FPS fixo para todos os jogos
-  - Normal: Sem limite de FPS (máxima compatibilidade)
-  - Seguro: 45 FPS (desativa animações e elementos visuais)
-  - Experimental: 30 FPS (apenas FPS visual, timers de farming intactos)
-- **Liberação**: Todos os jogos built-in agora suportam os 3 modos (antes Baiak, Dragonball, PokeHunt, Stonegy eram restritos)
-- **UI**: Labels atualizadas com FPS por modo, dropdown de FPS fixo por seleção
+- **Fix**: tela preta/branca ao voltar do background (24H) — melhorado `forceViewRepaint` para reaplicar perfil de performance com `suppressPaint: false` e adicionado delay de 300ms na restauração para dar tempo ao renderer acordar
+- **Fix**: seleção de modo de desempenho (radio buttons agora aplicam imediatamente ao clicar)
+- **UI**: removido dropdown "Limite visual de FPS" (agora fixo por modo: Normal=sem limite, Seguro=45, Experimental=30)
+- **Fix**: contas secundárias agora incluídas corretamente nos acessos e credenciais
+- **Fix**: remoção de conta agora limpa credenciais e proxy associados
+- **Novo**: ao adicionar conta, cria entrada vazia no arquivo de credenciais
 - Mantém: proteção 24H, assinatura Ed25519, backup/rollback, licenciamento
 
 Atualização automática disponível para versões 6.11.5+.

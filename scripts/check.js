@@ -58,7 +58,7 @@ const html = fs.readFileSync(
 
 for (const required of [
   'Content-Security-Policy',
-  'v6.11.7',
+  'v6.11.8',
   './styles.css',
   './renderer.js',
   'compactPerformanceCards',
@@ -468,8 +468,8 @@ if (renderer.includes('licenseSettingsMachineCode') || renderer.includes('copySe
   throw new Error('O renderer não deve preencher ou copiar o código na tela de licença ativa.');
 }
 
-if (packageJson.version !== '6.11.7' || packageJson.license !== 'UNLICENSED') {
-  throw new Error('Versão ou licença do package.json não corresponde à 6.11.7 protegida.');
+if (packageJson.version !== '6.11.8' || packageJson.license !== 'UNLICENSED') {
+  throw new Error('Versão ou licença do package.json não corresponde à 6.11.8 protegida.');
 }
 for (const required of [
   'Copyright © 2026 fzN Idle Dicas. Todos os direitos reservados',

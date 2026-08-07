@@ -1129,6 +1129,9 @@ async function forceViewRepaint(slot) {
       })();
     `, true);
   } catch {}
+
+  // Re-apply performance profile with correct suppressPaint setting
+  void applyPerformanceProfile(slot);
 }
 
 function reloadPokeIdleViews() {
@@ -2348,11 +2351,14 @@ function restoreWindowFrom24h() {
   windowRef.focus();
   applyViewLayout();
 
-  for (const slot of slots.values()) {
-    if (slot.view && !slot.view.webContents.isDestroyed() && slot.layoutVisible === true) {
-      void forceViewRepaint(slot);
+  // Give renderer time to wake up from background throttling
+  setTimeout(() => {
+    for (const slot of slots.values()) {
+      if (slot.view && !slot.view.webContents.isDestroyed() && slot.layoutVisible === true) {
+        void forceViewRepaint(slot);
+      }
     }
-  }
+  }, 300);
 
   nextMetricsAt = rendererPage === 'performance'
     ? Date.now()
@@ -3080,6 +3086,16 @@ function registerIpc() {
     gameSettings.visualEco.push(true);
     gameSettings.zoomLevels.push(1);
     ensureSlotsForAllGames();
+
+    // Ensure credentials file has empty entry for new account
+    try {
+      const creds = loadCredentialsInternal(gameId);
+      if (creds.length < newCount) {
+        creds.push({ slot: newCount - 1, username: '', password: '' });
+        writeCredentialsFile(gameId, creds);
+      }
+    } catch {}
+
     saveSettings();
     return { accountCount: newCount, accountIndex: newCount - 1 };
   });
@@ -3125,6 +3141,27 @@ function registerIpc() {
         slots.set(newKey, s);
       }
     }
+
+    // Also shift/remove credentials for this game
+    try {
+      const creds = loadCredentialsInternal(gameId);
+      creds.splice(index, 1);
+      writeCredentialsFile(gameId, creds);
+    } catch {}
+
+    if (gameSettings.proxies) {
+      const newProxies = {};
+      for (const [idx, proxy] of Object.entries(gameSettings.proxies)) {
+        const idxNum = Number(idx);
+        if (idxNum < index) {
+          newProxies[idxNum] = proxy;
+        } else if (idxNum > index) {
+          newProxies[idxNum - 1] = proxy;
+        }
+      }
+      gameSettings.proxies = newProxies;
+    }
+
     ensureSlotsForAllGames();
     saveSettings();
     return { accountCount: gameSettings.accountCount };
@@ -3305,6 +3342,7 @@ function startLicensedRuntime() {
 
 function createWindow() {
   runtimeSettings = loadSettings();
+  ensureSlotsForAllGames();
   activeGameId = runtimeSettings.activeGameId;
   layoutMode = runtimeSettings.layoutMode;
   selectedAccount = runtimeSettings.games[activeGameId].selectedAccount;

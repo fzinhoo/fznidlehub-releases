@@ -1345,12 +1345,24 @@ document.addEventListener('keydown', (event) => {
 
 
 $$('input[name="performanceMode"]').forEach((radio) => {
-    radio.addEventListener('change', () => {
-      renderPerformanceSettings();
+    radio.addEventListener('change', async () => {
+      const newMode = radio.value;
+      try {
+        const result = await window.fzn.setPerformanceMode(
+          state.activeGameId,
+          newMode
+        );
+        state.app.settings.games[state.activeGameId].performanceMode = result.mode;
+        renderPerformanceSettings();
+        showToast('Perfil de desempenho aplicado.');
+      } catch (error) {
+        showToast(error.message);
+        renderPerformanceSettings(); // restaura seleção anterior
+      }
     });
   });
 
-  $('#applyPerformance').addEventListener('click', async () => {
+$('#applyPerformance').addEventListener('click', async () => {
     const selected = $('input[name="performanceMode"]:checked');
     let mode = selected?.value || 'safe';
 
@@ -1362,7 +1374,6 @@ $$('input[name="performanceMode"]').forEach((radio) => {
 
       state.app.settings.games[state.activeGameId].performanceMode =
         result.mode;
-      // targetFps vem fixo do main
 
       renderPerformanceSettings();
       $('#performanceMessage').textContent =
