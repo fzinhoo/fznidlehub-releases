@@ -1,0 +1,34 @@
+{
+  "name": "fzn-idle-client",
+  "productName": "fzN Idle Hub",
+  "version": "6.11.6",
+  "description": "fzN Idle Hub protegido com licenças e atualizações Ed25519 assinadas.",
+  "main": "src/main/main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/check.js && node scripts/performance.test.js && node scripts/catalog.test.js && node scripts/custom-games.test.js && node scripts/oauth.test.js && node scripts/pokemon-analysis.test.js && node scripts/license.test.js && node scripts/memory-helper.test.js && node scripts/update.test.js",
+    "license:keys": "node scripts/generate-license-key.js",
+    "license:generate": "node scripts/generate-license.js",
+    "license:package": "node scripts/package-license-generator.js",
+    "keys:generate": "node scripts/generate-update-key.js",
+    "github:prepare": "node scripts/prepare-github.js --apply",
+    "package:win": "node scripts/package-windows.js",
+    "package:verify": "node scripts/verify-package.js",
+    "package:smoke": "node scripts/smoke-package.js",
+    "release:verify": "node scripts/publish-release.js",
+    "release:publish": "node scripts/publish-release.js --publish --manual-test-confirmed"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.2.1",
+    "@electron/fuses": "2.1.3",
+    "@electron/packager": "20.1.1",
+    "archiver": "8.0.0",
+    "electron": "43.2.0",
+    "terser": "5.49.0"
+  },
+  "dependencies": {
+    "extract-zip": "2.0.1"
+  }
+}
