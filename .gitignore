@@ -1,9 +1,0 @@
-node_modules/
-dist/
-*.log
-update-private.pem
-license-private.pem
-signing/
-licensing/
-licenses/
-.fzn-idle-hub/
