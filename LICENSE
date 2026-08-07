@@ -1,0 +1,42 @@
+fzN IDLE HUB — LICENÇA PROPRIETÁRIA (VERSÃO 6.10.0 E POSTERIORES)
+
+Copyright © 2026 fzN Idle Dicas. Todos os direitos reservados.
+
+1. Permissão de uso do binário
+
+É permitido instalar e utilizar cópias oficiais e não modificadas do binário do
+fzN Idle Hub para uso pessoal, de acordo com esta licença.
+
+2. Restrições
+
+Sem autorização prévia e por escrito do titular, é proibido redistribuir,
+copiar, modificar, adaptar, traduzir, sublicenciar, revender, alugar ou explorar
+comercialmente o software; realizar engenharia reversa, descompilar ou
+desmontar o software; contornar mecanismos de integridade ou proteção; e criar
+obras ou produtos derivados, salvo quando uma proibição não puder ser aplicada
+em razão de legislação obrigatória.
+
+3. Atualizações e autenticidade
+
+Somente pacotes distribuídos pelos canais oficiais e aceitos pela verificação
+criptográfica incorporada são atualizações autorizadas. Esta licença não
+concede acesso ao código-fonte, às chaves privadas de assinatura ou aos
+sistemas de publicação.
+
+4. Componentes de terceiros
+
+Electron, Chromium, Node.js e outras dependências permanecem regidos por suas
+respectivas licenças. Nada nesta licença reduz direitos concedidos diretamente
+por esses titulares. As distribuições oficiais preservam os avisos e textos de
+licença obrigatórios desses componentes.
+
+5. Versões anteriores
+
+Esta licença se aplica ao fzN Idle Hub 6.10.0 e versões posteriores que a
+acompanhem. Versões anteriores continuam regidas exclusivamente pelas licenças
+que as acompanhavam; nenhuma permissão já concedida é revogada retroativamente.
+
+6. Ausência de garantia
+
+O software é fornecido “no estado em que se encontra”, sem garantias expressas
+ou implícitas, no limite permitido pela lei aplicável.
