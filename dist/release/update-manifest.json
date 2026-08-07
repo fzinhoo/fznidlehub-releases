@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "version": "6.11.6",
-  "publishedAt": "2026-08-07T05:17:42.154Z",
+  "version": "6.11.7",
+  "publishedAt": "2026-08-07T05:46:59.443Z",
   "releaseNotes": "Build protegido com app.asar, fuses e atualização Ed25519 com rollback.",
   "package": {
-    "file": "fzN-Idle-Hub-v6.11.6-app.asar.zip",
-    "size": 3768719,
-    "sha256": "254bc94c715852bc35837c2dae90adf92622ee87c1ef39a93beeff8616733246",
+    "file": "fzN-Idle-Hub-v6.11.7-app.asar.zip",
+    "size": 3768707,
+    "sha256": "8d1a81d19c2ccd5d387342078286b1f1c8e87972fe54ebbcca4a5054c7f33735",
     "asar": {
       "file": "app.asar",
-      "size": 6341116,
-      "sha256": "036afb1e5e590bafd27dd51062de2679406d1c974087388a814b92592f473470"
+      "size": 6341844,
+      "sha256": "848a30ef763844026e596661fd8c938a9dac7725cf67896ddf0839cd7a1be094"
     }
   },
   "portable": {
-    "file": "fzN-Idle-Hub-v6.11.6-Portable-Windows-x64.zip",
-    "size": 150975241,
-    "sha256": "ea6f5d1d3dc119233645a0a306dbe92c623ceabf704d83dbddb42cd34b6f28f9"
+    "file": "fzN-Idle-Hub-v6.11.7-Portable-Windows-x64.zip",
+    "size": 150975234,
+    "sha256": "7fc0f67e9c2198f142e8eb18f3c07c46b10f201daffdda0de045287e8b519812"
   },
   "notesFile": "RELEASE_NOTES.md"
 }

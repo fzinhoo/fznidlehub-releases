@@ -149,7 +149,7 @@
       <button id="securityInfo" class="security">
         <i></i><span>Sessões isoladas</span>
       </button>
-      <small id="version">v6.11.5</small>
+      <small id="version">v6.11.7</small>
     </aside>
 
     <main>
@@ -354,7 +354,7 @@
               <input type="radio" name="performanceMode" value="normal">
               <span>
                 <b>Normal</b>
-                <small>Sem alterações na página. Máxima compatibilidade.</small>
+                <small>Sem limite de FPS. Máxima compatibilidade.</small>
               </span>
             </label>
 
@@ -362,7 +362,7 @@
               <input type="radio" name="performanceMode" value="safe">
               <span>
                 <b>Seguro</b>
-                <small>Desativa animações, vídeos e elementos visuais conhecidos.</small>
+                <small>Limita a 45 FPS. Desativa animações e elementos visuais conhecidos.</small>
               </span>
             </label>
 
@@ -370,7 +370,7 @@
               <input type="radio" name="performanceMode" value="experimental">
               <span>
                 <b>Experimental</b>
-                <small>Limita somente o FPS visual, sem alterar timers de farming ou rede.</small>
+                <small>Limita a 30 FPS. Apenas FPS visual, sem alterar timers de farming ou rede.</small>
               </span>
             </label>
           </div>
@@ -378,15 +378,12 @@
           <label class="fps-control">
             <span>
               <b>Limite visual de FPS</b>
-              <small>Comece em 30 FPS. Reduza gradualmente e confira a estabilidade do jogo.</small>
+              <small>Fixo por modo: Normal=Sem limite, Seguro=45, Experimental=30.</small>
             </span>
-            <select id="targetFps">
-              <option value="60">60 FPS — sem redução</option>
-              <option value="30">30 FPS — equilibrado</option>
-              <option value="20">20 FPS — econômico</option>
-              <option value="15">15 FPS — ultra leve</option>
-              <option value="10">10 FPS — teste</option>
-              <option value="5">5 FPS — agressivo</option>
+            <select id="targetFps" disabled>
+              <option value="normal">Normal — Sem limite</option>
+              <option value="safe">Seguro — 45 FPS</option>
+              <option value="experimental">Experimental — 30 FPS</option>
             </select>
           </label>
 

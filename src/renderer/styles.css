@@ -664,34 +664,41 @@ p { margin-bottom: 0; color: var(--muted); font-size: 12px; }
 }
 
 .credential-card {
-  padding: 14px;
+  padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 11px;
-  background: #0e131b;
+  border-radius: 13px;
+  background: var(--surface);
 }
 
 .credential-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
 }
 
-.credential-card h3 { margin: 0 0 12px; font-size: 14px; }
+.credential-card-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
 
 .remove-account-btn {
-  width: 24px;
-  height: 24px;
-  min-width: 24px;
-  min-height: 24px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1;
-  opacity: 0.6;
+  opacity: 0.5;
+  transition: all 0.15s ease;
 }
 
 .remove-account-btn:hover {
@@ -705,9 +712,9 @@ p { margin-bottom: 0; color: var(--muted); font-size: 12px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .account-management-bar #addAccountButton {
@@ -721,21 +728,27 @@ p { margin-bottom: 0; color: var(--muted); font-size: 12px; }
 }
 
 .proxy-field {
-  margin-top: 10px;
+  margin-top: 14px;
+}
+
+.proxy-field > span {
+  display: block;
+  color: #b8c1cf;
+  font-size: 11px;
+  margin-bottom: 8px;
 }
 
 .proxy-inputs {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 6px;
 }
 
 .proxy-inputs input {
-  min-height: 36px;
-  padding: 0 10px;
+  min-height: 38px;
+  padding: 0 11px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 9px;
   outline: 0;
   background: #090d13;
   color: var(--text);
@@ -746,16 +759,65 @@ p { margin-bottom: 0; color: var(--muted); font-size: 12px; }
 
 .proxy-inputs input:focus { border-color: var(--accent); }
 
-.proxy-field small {
+.proxy-field > small {
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
   color: var(--muted);
   font-size: 10px;
+  line-height: 1.4;
 }
 
-.field input:focus { border-color: var(--accent); }
+.credential-card .field {
+  margin-top: 12px;
+}
 
-.setting-row {
+.credential-card .field > span {
+  display: block;
+  color: #b8c1cf;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.credential-card .field input {
+  width: 100%;
+  min-height: 39px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: 0;
+  background: #090d13;
+  color: var(--text);
+}
+
+.credential-card .field input:focus { border-color: var(--accent); }
+
+.credential-card .setting-row {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.credential-card .setting-row > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.credential-card .setting-row b {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.credential-card .setting-row small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.credential-card .setting-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
   display: flex;
   align-items: center;
   justify-content: space-between;

@@ -58,7 +58,7 @@ const html = fs.readFileSync(
 
 for (const required of [
   'Content-Security-Policy',
-  'v6.11.6',
+  'v6.11.7',
   './styles.css',
   './renderer.js',
   'compactPerformanceCards',
@@ -269,8 +269,8 @@ const frameLimiterPolicy = main.slice(
   main.indexOf('function supportsFrameLimiter'),
   main.indexOf('function cpuTargetFpsCap')
 );
-if (!frameLimiterPolicy.includes("'baiakidle'")) {
-  throw new Error('O limitador genérico de FPS deve permanecer bloqueado no Baiak.');
+if (!frameLimiterPolicy.includes('custom !== true')) {
+  throw new Error('O limitador de FPS deve permitir jogos built-in.');
 }
 
 const baiakVisualAdapter = main.slice(
@@ -468,8 +468,8 @@ if (renderer.includes('licenseSettingsMachineCode') || renderer.includes('copySe
   throw new Error('O renderer não deve preencher ou copiar o código na tela de licença ativa.');
 }
 
-if (packageJson.version !== '6.11.6' || packageJson.license !== 'UNLICENSED') {
-  throw new Error('Versão ou licença do package.json não corresponde à 6.11.6 protegida.');
+if (packageJson.version !== '6.11.7' || packageJson.license !== 'UNLICENSED') {
+  throw new Error('Versão ou licença do package.json não corresponde à 6.11.7 protegida.');
 }
 for (const required of [
   'Copyright © 2026 fzN Idle Dicas. Todos os direitos reservados',

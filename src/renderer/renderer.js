@@ -850,7 +850,6 @@ function renderPerformanceSettings() {
   );
 
   $('#performanceGameName').textContent = game().name;
-  $('#targetFps').value = settings.targetFps || 20;
   $('#cpuTargetEnabled').checked =
     state.app.settings.cpuTargetEnabled !== false;
   $('#cpuTargetPercent').value = String(
@@ -858,35 +857,40 @@ function renderPerformanceSettings() {
   );
   $('#cpuTargetPercent').disabled = !$('#cpuTargetEnabled').checked;
 
-  const isFrameLimiterBlocked =
-    frameLimiterBlocked(state.activeGameId);
-  const experimentalRadio = $('input[name="performanceMode"][value="experimental"]');
-  const targetFps = $('#targetFps');
+  // FPS fixos por modo: Normal=sem limite, Seguro=45, Experimental=30
+  const modeFps = {
+    normal: 'Sem limite',
+    safe: '45 FPS',
+    experimental: '30 FPS'
+  };
 
-  if (experimentalRadio) {
-    experimentalRadio.disabled = isFrameLimiterBlocked;
-    const option = experimentalRadio.closest('.performance-option');
-    if (option) {
-      option.classList.toggle('disabled', isFrameLimiterBlocked);
-      const small = option.querySelector('small');
-      if (small) {
-        small.textContent = isFrameLimiterBlocked
-          ? 'Indisponível neste jogo: pode congelar a interface.'
-          : 'Limita somente o FPS visual. Teste primeiro em uma conta secundária.';
-      }
-    }
+  $('#targetFps').value = modeFps[mode] || '45 FPS';
+  $('#targetFps').disabled = true; // Fixo por modo, não editável
+
+  // Atualiza labels dos radio buttons
+  const normalRadio = $('input[name="performanceMode"][value="normal"]');
+  const safeRadio = $('input[name="performanceMode"][value="safe"]');
+  const expRadio = $('input[name="performanceMode"][value="experimental"]');
+
+  if (normalRadio) {
+    const opt = normalRadio.closest('.performance-option');
+    const small = opt?.querySelector('small');
+    if (small) small.textContent = 'Sem limite de FPS. Máxima compatibilidade.';
   }
-
-  if (isFrameLimiterBlocked && mode === 'experimental') {
-    mode = 'safe';
+  if (safeRadio) {
+    const opt = safeRadio.closest('.performance-option');
+    const small = opt?.querySelector('small');
+    if (small) small.textContent = 'Limita a 45 FPS. Desativa animações e elementos visuais conhecidos.';
   }
-
-  targetFps.disabled =
-    isFrameLimiterBlocked || mode !== 'experimental';
-  $('#metricProfile').textContent = profileLabel(mode);
+  if (expRadio) {
+    const opt = expRadio.closest('.performance-option');
+    const small = opt?.querySelector('small');
+    if (small) small.textContent = 'Limita a 30 FPS. Apenas FPS visual, sem alterar timers de farming ou rede.';
+  }
 
   const radio = $(`input[name="performanceMode"][value="${mode}"]`);
   if (radio) radio.checked = true;
+  $('#metricProfile').textContent = `${profileLabel(mode)} (${modeFps[mode]})`;
 }
 
 async function runMemoryAction(button, action, successMessage) {
@@ -1340,11 +1344,9 @@ document.addEventListener('keydown', (event) => {
   });
 
 
-  $$('input[name="performanceMode"]').forEach((radio) => {
+$$('input[name="performanceMode"]').forEach((radio) => {
     radio.addEventListener('change', () => {
-      $('#targetFps').disabled =
-        frameLimiterBlocked(state.activeGameId) ||
-        radio.value !== 'experimental';
+      renderPerformanceSettings();
     });
   });
 
@@ -1352,31 +1354,15 @@ document.addEventListener('keydown', (event) => {
     const selected = $('input[name="performanceMode"]:checked');
     let mode = selected?.value || 'safe';
 
-    if (
-      frameLimiterBlocked(state.activeGameId) &&
-      mode === 'experimental'
-    ) {
-      mode = 'safe';
-      showToast(
-        'Neste jogo, o modo Seguro é usado para evitar congelamento.'
-      );
-    }
-    const targetFps = Math.max(
-      2,
-      Math.min(60, Number($('#targetFps').value) || 30)
-    );
-
     try {
       const result = await window.fzn.setPerformanceMode(
         state.activeGameId,
-        mode,
-        targetFps
+        mode
       );
 
       state.app.settings.games[state.activeGameId].performanceMode =
         result.mode;
-      state.app.settings.games[state.activeGameId].targetFps =
-        result.targetFps;
+      // targetFps vem fixo do main
 
       renderPerformanceSettings();
       $('#performanceMessage').textContent =

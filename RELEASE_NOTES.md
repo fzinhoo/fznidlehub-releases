@@ -1,9 +1,11 @@
-# fzN Idle Hub 6.11.6
+# fzN Idle Hub 6.11.7
 
-- **Fix**: tela preta/branca ao voltar do background (24H) — removido `visibility: hidden` residual do `suppressPaint` e adicionado `forceViewRepaint()` na restauração
-- **Novo**: gerenciador de contas dinâmico — cada jogo inicia com 1 conta (máx. 10), botão "+ Adicionar conta" e "× Remover" por conta
-- **Novo**: suporte a proxy por conta (host, porta, usuário, senha) — configurado nas credenciais, aplicado via `session.setProxy()`
-- **UI**: aba "Acessos" reformulada com campos de proxy, contador de contas, botões de ação inline
-- Mantém: assinatura Ed25519, SHA-256, backup/rollback, proteção 24H, licenciamento
+- **Performance**: Modos de desempenho com FPS fixo para todos os jogos
+  - Normal: Sem limite de FPS (máxima compatibilidade)
+  - Seguro: 45 FPS (desativa animações e elementos visuais)
+  - Experimental: 30 FPS (apenas FPS visual, timers de farming intactos)
+- **Liberação**: Todos os jogos built-in agora suportam os 3 modos (antes Baiak, Dragonball, PokeHunt, Stonegy eram restritos)
+- **UI**: Labels atualizadas com FPS por modo, dropdown de FPS fixo por seleção
+- Mantém: proteção 24H, assinatura Ed25519, backup/rollback, licenciamento
 
 Atualização automática disponível para versões 6.11.5+.

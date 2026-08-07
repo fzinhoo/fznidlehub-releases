@@ -1171,12 +1171,7 @@ function syncRunningGames() {
 
 
 function supportsFrameLimiter(gameId) {
-  return GAMES[gameId]?.custom !== true && ![
-    'baiakidle',
-    'dragonballidle',
-    'pokehunt',
-    'stonegy'
-  ].includes(gameId);
+  return GAMES[gameId]?.custom !== true;
 }
 
 function cpuTargetFpsCap(slot) {
@@ -1200,12 +1195,21 @@ function cpuTargetFpsCap(slot) {
 function effectivePerformanceProfile(slot) {
   const settings = runtimeSettings.games[slot.gameId];
   let mode = settings.performanceMode || 'safe';
-  let targetFps = settings.targetFps || 20;
-  let limiterAlreadyActive = mode === 'experimental';
+
+  // Fixed FPS limits per mode
+  const modeFps = {
+    normal: null,    // Sem limite
+    safe: 45,        // 45 FPS
+    experimental: 30 // 30 FPS
+  };
+
+  let targetFps = modeFps[mode] ?? 45;
+  let limiterAlreadyActive = mode === 'experimental' || mode === 'safe';
 
   if (mode === 'experimental' && !supportsFrameLimiter(slot.gameId)) {
     mode = 'safe';
-    limiterAlreadyActive = false;
+    targetFps = 45;
+    limiterAlreadyActive = true;
   }
 
   if (
@@ -1216,10 +1220,7 @@ function effectivePerformanceProfile(slot) {
   ) {
     mode = 'experimental';
     limiterAlreadyActive = true;
-    targetFps = Math.max(
-      5,
-      Math.min(30, Number(runtimeSettings.autoEcoFps) || 20)
-    );
+    targetFps = 30;
   }
 
   const cpuTargetCap = cpuTargetFpsCap(slot);
@@ -2806,7 +2807,7 @@ function registerIpc() {
     return runProcessDiagnostic();
   });
 
-  ipcMain.handle('game:set-performance-mode', async (_event, gameId, mode, targetFps) => {
+  ipcMain.handle('game:set-performance-mode', async (_event, gameId, mode) => {
     if (!GAMES[gameId]) throw new Error('Jogo inválido.');
     if (!['normal', 'safe', 'experimental'].includes(mode)) {
       throw new Error('Modo de desempenho inválido.');
@@ -2818,17 +2819,13 @@ function registerIpc() {
         : mode;
 
     runtimeSettings.games[gameId].performanceMode = effectiveMode;
-    runtimeSettings.games[gameId].targetFps = Math.max(
-      2,
-      Math.min(60, Math.round(Number(targetFps) || 30))
-    );
-
+    // targetFps é fixo por modo: normal=null, safe=45, experimental=30
     saveSettings();
     await reapplyPerformanceForGame(gameId);
 
     return {
       mode: runtimeSettings.games[gameId].performanceMode,
-      targetFps: runtimeSettings.games[gameId].targetFps
+      targetFps: effectiveMode === 'normal' ? null : (effectiveMode === 'safe' ? 45 : 30)
     };
   });
 

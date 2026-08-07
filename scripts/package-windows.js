@@ -174,8 +174,8 @@ function readSigningKey() {
 }
 
 async function main() {
-  if (version !== '6.11.6') {
-    throw new Error(`Este build protegido espera a versão 6.11.6, não ${version}.`);
+  if (version !== '6.11.7') {
+    throw new Error(`Este build protegido espera a versão 6.11.7, não ${version}.`);
   }
   if (!fs.existsSync(path.join(root, 'src', 'main', 'update-public.pem'))) {
     throw new Error('Chave pública de atualização ausente. Execute npm run keys:generate.');
