@@ -58,7 +58,7 @@ const html = fs.readFileSync(
 
 for (const required of [
   'Content-Security-Policy',
-  'v6.12.1',
+  'v6.12.2',
   './styles.css',
   './renderer.js',
   'compactPerformanceCards',
@@ -468,8 +468,8 @@ if (renderer.includes('licenseSettingsMachineCode') || renderer.includes('copySe
   throw new Error('O renderer não deve preencher ou copiar o código na tela de licença ativa.');
 }
 
-if (packageJson.version !== '6.12.1' || packageJson.license !== 'UNLICENSED') {
-  throw new Error('Versão ou licença do package.json não corresponde à 6.12.1 protegida.');
+if (packageJson.version !== '6.12.2' || packageJson.license !== 'UNLICENSED') {
+  throw new Error('Versão ou licença do package.json não corresponde à 6.12.2 protegida.');
 }
 for (const required of [
   'Copyright © 2026 fzN Idle Dicas. Todos os direitos reservados',
@@ -503,8 +503,7 @@ for (const required of [
   'runVisibleDiagnostic',
   'keepGameVisible',
   'renderGameCatalog',
-  'sortedGames',
-  'FRAME_LIMITER_BLOCKED_GAMES'
+  'sortedGames'
 ]) {
   if (!preload.includes(required) && !renderer.includes(required)) {
     throw new Error(`Catálogo de jogos não contém ${required}.`);

@@ -30,12 +30,6 @@ const GAME_COLLATOR = new Intl.Collator('pt-BR', {
   sensitivity: 'base',
   numeric: true
 });
-const FRAME_LIMITER_BLOCKED_GAMES = new Set([
-  'baiakidle',
-  'dragonballidle',
-  'pokehunt',
-  'stonegy'
-]);
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (character) => ({
@@ -61,18 +55,15 @@ function sortedGames() {
   );
 }
 
-function frameLimiterBlocked(gameId) {
-  return (
-    FRAME_LIMITER_BLOCKED_GAMES.has(gameId) ||
-    state.games[gameId]?.custom === true
-  );
-}
-
 function visibleGameIds() {
   const configured = Array.isArray(state.app.settings.visibleGameIds)
     ? state.app.settings.visibleGameIds
     : Object.keys(state.games);
   return new Set(configured.filter((gameId) => state.games[gameId]));
+}
+
+function isCustomGame(gameId) {
+  return state.games[gameId]?.custom === true;
 }
 
 function createGameIcon(item) {
@@ -1097,9 +1088,10 @@ function renderCredentials() {
       removeBtn.addEventListener('click', async () => {
         if (!confirm(`Remover a conta "${labelFor(index)}"? Esta ação não pode ser desfeita.`)) return;
         try {
-          await window.fzn.removeAccount(state.activeGameId, index);
+          const result = await window.fzn.removeAccount(state.activeGameId, index);
           showToast('Conta removida.');
           // Re-render to reflect removed account
+          state.accounts = result.accounts;
           state.credentials = await window.fzn.loadCredentials(state.activeGameId);
           renderCredentials();
           renderTabs();
@@ -1342,6 +1334,7 @@ document.addEventListener('keydown', (event) => {
       const result = await window.fzn.addAccount(state.activeGameId);
       showToast(`Conta ${result.accountIndex + 1} adicionada.`);
       // Re-render to reflect new account
+      state.accounts = result.accounts;
       state.credentials = await window.fzn.loadCredentials(state.activeGameId);
       renderCredentials();
       renderTabs();

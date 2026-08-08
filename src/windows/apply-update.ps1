@@ -143,7 +143,13 @@ try {
 
   Write-Result $true 'Atualização instalada com sucesso.' $false
   if (-not $testMode) {
-    Start-Process -FilePath $executableFull -WorkingDirectory ([System.IO.Path]::GetDirectoryName($executableFull)) -WindowStyle Hidden
+    # NÃO usar -WindowStyle Hidden aqui: isso pede ao Windows para criar o
+    # processo do Hub já oculto, e como o Hub confia no próprio show()/focus()
+    # do Electron ao iniciar, a janela nunca aparece — o usuário via o Hub
+    # como "não abre mais" depois de atualizar. O helper PowerShell em si já
+    # roda sem janela visível (é iniciado via WMI/broker), então ocultar o
+    # app relançado aqui é desnecessário e é a causa da falha relatada.
+    Start-Process -FilePath $executableFull -WorkingDirectory ([System.IO.Path]::GetDirectoryName($executableFull))
   }
   exit 0
 } catch {

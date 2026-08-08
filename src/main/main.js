@@ -13,7 +13,9 @@ const {
   Tray,
   nativeImage,
   dialog,
-  net
+  net,
+  powerSaveBlocker,
+  powerMonitor
 } = require('electron');
 const fs = require('fs');
 const path = require('path');
@@ -228,6 +230,7 @@ let updateService = null;
 let licenseService = null;
 let licensedRuntimeStarted = false;
 let licenseExpiryTimer = null;
+let sleepBlockerId = null;
 
 const CPU_TARGET_SAMPLE_MS = 10_000;
 const PROCESS_DIAGNOSTIC_SAMPLE_MS = 5_000;
@@ -2110,7 +2113,15 @@ function scheduleSlotRecovery(slot) {
   }
 
   slot.recoveryAttempts += 1;
-  if (slot.recoveryAttempts > CRASH_RECOVERY_MAX_ATTEMPTS) return;
+  // Antes: acima de CRASH_RECOVERY_MAX_ATTEMPTS falhas em 10 min, a conta
+  // ficava "morta" pelo resto da caça 24H sem nenhuma nova tentativa e sem
+  // aviso — exatamente o tipo de interrupção silenciosa que não pode
+  // acontecer. Agora só limitamos o CONTADOR (para o backoff não crescer
+  // indefinidamente); as tentativas continuam para sempre, no intervalo
+  // máximo, até a conta voltar a carregar.
+  if (slot.recoveryAttempts > CRASH_RECOVERY_MAX_ATTEMPTS) {
+    slot.recoveryAttempts = CRASH_RECOVERY_MAX_ATTEMPTS;
+  }
 
   cancelSlotRecovery(slot);
   const delay = Math.min(
@@ -3103,7 +3114,13 @@ function registerIpc() {
     } catch {}
 
     saveSettings();
-    return { accountCount: newCount, accountIndex: newCount - 1 };
+    return {
+      accountCount: newCount,
+      accountIndex: newCount - 1,
+      accounts: Array.from({ length: newCount }, (_, index) =>
+        visibleSlotState(getSlot(gameId, index))
+      )
+    };
   });
 
   ipcMain.handle('account:remove', (_event, gameId, rawIndex) => {
@@ -3170,7 +3187,12 @@ function registerIpc() {
 
     ensureSlotsForAllGames();
     saveSettings();
-    return { accountCount: gameSettings.accountCount };
+    return {
+      accountCount: gameSettings.accountCount,
+      accounts: Array.from({ length: gameSettings.accountCount }, (_, i) =>
+        visibleSlotState(getSlot(gameId, i))
+      )
+    };
   });
 
   ipcMain.handle('account:set-proxy', (_event, gameId, rawIndex, proxyConfig) => {
@@ -3315,6 +3337,40 @@ function scheduleLicenseExpiration() {
   licenseExpiryTimer.unref?.();
 }
 
+function startSleepProtection() {
+  // backgroundThrottling:false (ver createView) só evita o Chromium suspender
+  // o RENDERIZADOR quando a janela está oculta/minimizada. Isso não impede o
+  // Windows de colocar a MÁQUINA INTEIRA para dormir (suspensão por
+  // inatividade, fechar a tampa do notebook, etc.), o que pausa timers, rede
+  // e a caça 24H de todas as contas ao mesmo tempo. 'prevent-app-suspension'
+  // mantém o sistema acordado (a tela ainda pode apagar, sem custo extra de
+  // energia relevante) mas garante que a caça continue processando.
+  if (sleepBlockerId !== null && powerSaveBlocker.isStarted(sleepBlockerId)) return;
+  sleepBlockerId = powerSaveBlocker.start('prevent-app-suspension');
+}
+
+function stopSleepProtection() {
+  if (sleepBlockerId !== null && powerSaveBlocker.isStarted(sleepBlockerId)) {
+    powerSaveBlocker.stop(sleepBlockerId);
+  }
+  sleepBlockerId = null;
+}
+
+function recoverAllEnabledSlotsAfterResume() {
+  for (const slot of slots.values()) {
+    if (!slot.enabled || !gameShouldRun(slot.gameId)) continue;
+    resetSlotRecovery(slot);
+    if (slot.view && !slot.view.webContents.isDestroyed()) {
+      try {
+        slot.view.webContents.reload();
+        continue;
+      } catch {}
+    }
+    if (slot.view) destroyView(slot.gameId, slot.accountIndex);
+    createView(slot.gameId, slot.accountIndex);
+  }
+}
+
 function startLicensedRuntime() {
   if (!licenseService.isValid()) return false;
   if (licensedRuntimeStarted) {
@@ -3340,6 +3396,7 @@ function startLicensedRuntime() {
   updateService.start();
   createTray();
   scheduleLicenseExpiration();
+  startSleepProtection();
 
   if (hiddenFor24h) windowRef.hide();
   else windowRef.show();
@@ -3477,6 +3534,16 @@ app.on('before-quit', () => {
   if (schedulerTimer) clearTimeout(schedulerTimer);
   updateService?.stop();
   if (licenseExpiryTimer) clearTimeout(licenseExpiryTimer);
+  stopSleepProtection();
+});
+
+// Segunda camada de proteção: se o sistema ainda assim suspender (ex.: bateria
+// crítica, política do Windows que ignora o power save blocker, hibernação
+// manual), reconecta todas as contas habilitadas assim que a máquina acordar,
+// em vez de deixar a caça parada até o usuário notar e reiniciar o Hub.
+powerMonitor.on('resume', () => {
+  if (!licensedRuntimeStarted || quitting) return;
+  recoverAllEnabledSlotsAfterResume();
 });
 
 app.on('window-all-closed', () => {
